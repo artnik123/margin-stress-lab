@@ -1,0 +1,203 @@
+{
+  "base_currency": "USD",
+  "accounts": {
+    "north": {
+      "currency": "USD",
+      "fx": 1,
+      "equity": 150
+    },
+    "south": {
+      "currency": "USD",
+      "fx": 1,
+      "equity": 180
+    },
+    "options": {
+      "currency": "EUR",
+      "fx": 1.1,
+      "equity": 120,
+      "add_on": 10
+    }
+  },
+  "positions": [
+    {
+      "id": "long",
+      "account": "north",
+      "kind": "future",
+      "underlying": "X",
+      "qty": 10,
+      "multiplier": 1,
+      "forward": 100
+    },
+    {
+      "id": "short",
+      "account": "south",
+      "kind": "future",
+      "underlying": "X",
+      "qty": -10,
+      "multiplier": 1,
+      "forward": 100
+    },
+    {
+      "id": "written",
+      "account": "options",
+      "kind": "put",
+      "underlying": "Y",
+      "qty": -3,
+      "multiplier": 10,
+      "forward": 50,
+      "strike": 50,
+      "vol": 0.25,
+      "days": 90
+    },
+    {
+      "id": "wing",
+      "account": "options",
+      "kind": "put",
+      "underlying": "Y",
+      "qty": 3,
+      "multiplier": 10,
+      "forward": 50,
+      "strike": 44,
+      "vol": 0.28,
+      "days": 90
+    }
+  ],
+  "scenarios": {
+    "split": {
+      "price": {
+        "X": -0.2
+      }
+    },
+    "joint": {
+      "price": {
+        "X": 0.18,
+        "Y": -0.22
+      },
+      "vol": {
+        "Y": 0.3
+      },
+      "fx": {
+        "EUR": -0.1
+      }
+    },
+    "vol_only": {
+      "vol": {
+        "Y": 0.2
+      }
+    }
+  },
+  "scans": {
+    "down": {
+      "price": {
+        "X": -0.1,
+        "Y": -0.1
+      },
+      "vol": {
+        "Y": 0.08
+      }
+    },
+    "up": {
+      "price": {
+        "X": 0.1,
+        "Y": 0.1
+      },
+      "vol": {
+        "Y": -0.05
+      }
+    },
+    "vol": {
+      "vol": {
+        "Y": 0.2
+      }
+    }
+  },
+  "mode": "paths",
+  "reserve": 15,
+  "routes": [
+    {
+      "source": "north",
+      "target": "south",
+      "days": 1,
+      "limit": 90,
+      "fee_bps": 8
+    },
+    {
+      "source": "south",
+      "target": "north",
+      "days": 1,
+      "limit": 90,
+      "fee_bps": 8
+    }
+  ],
+  "path": [
+    {
+      "price": {
+        "X": -0.2
+      }
+    },
+    {
+      "price": {
+        "X": -0.04,
+        "Y": -0.12
+      },
+      "vol": {
+        "Y": 0.22
+      }
+    },
+    {
+      "price": {
+        "X": 0.3
+      },
+      "fx": {
+        "EUR": -0.08
+      }
+    },
+    {
+      "price": {
+        "X": 0.15
+      }
+    },
+    {
+      "price": {
+        "X": 0.02
+      }
+    },
+    {
+      "price": {
+        "X": -0.06
+      }
+    }
+  ],
+  "simulation": {
+    "seed": 417,
+    "paths": 200,
+    "days": 10,
+    "confidence": 0.95,
+    "factors": [
+      {
+        "field": "price",
+        "key": "X",
+        "daily_sigma": 0.045,
+        "loading": 0.8
+      },
+      {
+        "field": "price",
+        "key": "Y",
+        "daily_sigma": 0.04,
+        "loading": 0.65
+      },
+      {
+        "field": "vol",
+        "key": "Y",
+        "daily_sigma": 0.035,
+        "loading": -0.7
+      },
+      {
+        "field": "fx",
+        "key": "EUR",
+        "daily_sigma": 0.012,
+        "loading": 0.22
+      }
+    ]
+  }
+}
